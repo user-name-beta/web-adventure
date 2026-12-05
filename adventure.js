@@ -8,7 +8,7 @@ function syncfs (b) {
         })
     );
 }
-// window.syncfs = syncfs;
+window.syncfs = syncfs;
 
 function mkdirp (path) {
     try {
