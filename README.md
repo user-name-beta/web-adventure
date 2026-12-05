@@ -1,4 +1,5 @@
-Welcome to the git repository for the Python 3 version of Adventure!
-The project README is one level deeper, inside of the package itself:
+> You are in a maze of twisty little passages, all alike.
 
-[adventure/README.txt](adventure/README.txt)
+[中文](README-cn.md)
+
+This is a browser-compatible version of [Colossal Cave Adventure](https://en.wikipedia.org/wiki/Colossal_Cave_Adventure).
