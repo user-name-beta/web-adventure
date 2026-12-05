@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark">
+    <title>Adventure</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Adventure</h1>
+      <p id="pyodide-status" role="status">正在加载…</p>
+      <p><textarea id="pyodide-output" rows="16" cols="80" readonly></textarea></p>
+      <p><input id="pyodide-input" type="text" placeholder="What's next?" /></p>
+      <p><textarea id="pyodide-error" rows="16" cols="80" hidden readonly></textarea></p>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/pyodide/v314.0.6/full/pyodide.js"></script>
+    <script type="module" src="adventure.js"></script>
+  </body>
+</html>
