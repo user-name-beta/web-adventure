@@ -9,12 +9,12 @@ import sys
 if sys.version_info <= (3,):
     raise RuntimeError('Alas, Adventure requires Python 3 or later')
 
-def load_advent_dat(data):
+def load_advent_dat(data, file):
     import os
     from .data import parse
 
-    datapath = os.path.join(os.path.dirname(__file__), 'advent.dat')
-    with open(datapath, 'r', encoding='ascii') as datafile:
+    datapath = os.path.join(os.path.dirname(__file__), file)
+    with open(datapath, 'r', encoding='utf-8') as datafile:
         parse(data, datafile)
 
 def play(seed=None):
@@ -30,7 +30,7 @@ def play(seed=None):
     from .prompt import install_words
 
     _game = Game(seed)
-    load_advent_dat(_game)
+    load_advent_dat(_game, 'lowercase.dat')
     install_words(_game)
     _game.start()
     print(_game.output[:-1])

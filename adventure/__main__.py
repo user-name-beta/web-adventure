@@ -7,49 +7,48 @@ Apache License, Version 2.0 as detailed in the accompanying README.txt.
 import argparse
 import os
 import re
-import readline
+import js
 import sys
-from time import sleep
+import asyncio
 from . import load_advent_dat
 from .game import Game
 
 BAUD = 1200
 
 def baudout(s):
-    out = sys.stdout
-    for c in s:
-        sleep(9. / BAUD)  # 8 bits + 1 stop bit @ the given baud rate
-        out.write(c)
-        out.flush()
+    #out = sys.stdout
+    #for c in s:
+    #    sleep(9. / BAUD)  # 8 bits + 1 stop bit @ the given baud rate
+    #    out.write(c)
+    #    out.flush()
+    sys.stdout.write(s)
 
-def loop(args):
-    parser = argparse.ArgumentParser(
-        description='Adventure into the Colossal Caves.',
-        prog='{} -m adventure'.format(os.path.basename(sys.executable)))
-    parser.add_argument(
-        'savefile', nargs='?', help='The filename of game you have saved.')
-    args = parser.parse_args(args)
+async def loop(savefile):
 
-    if args.savefile is None:
+    if not savefile:
         game = Game()
-        load_advent_dat(game)
+        load_advent_dat(game, js.window.datafile)
         game.start()
         baudout(game.output)
     else:
-        game = Game.resume(args.savefile)
+        game = Game.resume(savefile)
         baudout('GAME RESTORED\n')
 
     while not game.is_finished:
-        line = input('> ').lower()
+        #line = input('> ').lower()
+        baudout('> ')
+        while not js.window.input_lines:
+            await asyncio.sleep(0)
+        line = js.window.input_lines.pop(0)
+        baudout(line+'\n')
+        line = line.lower()
         words = re.findall(r'\w+', line)
         if words:
             baudout(game.do_command(words))
+        await js.window.syncfs(False)
 
-def main():
+async def main(save):
     try:
-        loop(sys.argv[1:])
+        await loop(save)
     except EOFError:
         pass
-
-if __name__ == '__main__':
-    main()
