@@ -9,6 +9,18 @@
         :root {
             color-scheme: light dark;
         }
+        hr {
+          margin: 80px 0 0 7px;
+          width: 45%;
+        }
+
+        p {
+          margin: 30px 0 0 20px;
+        }
+
+        h1 {
+          margin: 30px 0 0 10px;
+        }
     </style>
   </head>
   <body>
@@ -18,7 +30,68 @@
       <p><textarea id="pyodide-output" rows="16" cols="80" readonly></textarea></p>
       <p><input id="pyodide-input" type="text" placeholder="What's next?" /></p>
       <p><textarea id="pyodide-error" rows="16" cols="80" hidden readonly></textarea></p>
+      <p>语言</p>
+      <p>
+        <input type="radio" id="language-lowercase" name="language" value="lowercase">
+        <label for="language-lowercase">全小写</label>
+        
+        <input type="radio" id="language-uppercase" name="language" value="uppercase">
+        <label for="language-uppercase">全大写</label>
+
+        <input type="radio" id="language-zhcn" name="language" value="zhcn">
+        <label for="language-zhcn">中文</label>
+
+        <span>(下次游戏后生效)</span>
+      </p>
+
+      <p>
+        <button id="restart-game" hidden>重新启动游戏</button>
+      </p>
     </main>
+
+    <hr>
+
+    <p><em>You are in a maze of twisty little passages, all alike.</em></p>
+
+    <p>这个游戏最初由 Will Crowther开发。Don Woods 增加了当前游戏的大部分功能。<br>关于 UNIX 版本
+      1	的投诉，请联系 Jim Gillogly (jim@rand.org)。</p>
+
+    <p><a href="https://zh.wikipedia.org/wiki/巨洞冒險">本游戏的维基百科</a></p>
+
+    <p><a href="https://github.com/user-name-beta/web-adventure">源代码</a></p>
+
+    <p><a href="https://github.com/brandon-rhodes/python-adventure">Python 版本游戏的源代码</a>
+      <br><span>（本浏览器版本的游戏基于 Python）</span>
+    </p>
+
+    <p><a href="https://github.com/pyodide/pyodide">Pyodide 的源代码</a>
+      <br><span>（Pyodide 是一个基于 WebAssembly 的 Python 运行时，能够在浏览器运行）</span></p>
+
+    <hr>
+    <div>
+      <p>Copyright (C) 2026 user-name-beta. All rights reserved.</p>
+      <p>Copyright 2010-2015 Brandon Rhodes. All rights reserved.</p>
+
+      <p>The <strong>advent.dat</strong> game data file distributed with this Python package,<br>
+  like the rest of the original source code for Adventure, is a public<br>
+  domain work.  Phrases from the original work that have been copied into<br>
+  my source code from the FORTRAN source (the famous phrase “You have<br>
+  gotten yourself killed” and so forth) remain public domain and can be<br>
+  used without attribution. <br><em>——Brandon Rhodes.</em></p>
+
+      <p>The Python code is licensed under the Apache License, Version 2.0 (the "License");<br>
+      you may not use this file except in compliance with the License.<br>
+      You may obtain a copy of the License at<br>
+
+      <a href="http://www.apache.org/licenses/LICENSE-2.0">http://www.apache.org/licenses/LICENSE-2.0</a></p>
+
+      <p>The Pyodide is licensed under Mozilla Public License Version 2.0.<br>
+        <br>
+        You may obtain a copy of the Mozilla Public License Version 2.0 at<br>
+        <br>
+        <a href="https://mozilla.org/MPL/2.0/">https://mozilla.org/MPL/2.0/</a>
+      </p>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/pyodide/v314.0.6/full/pyodide.js"></script>
     <script type="module" src="adventure.js"></script>
