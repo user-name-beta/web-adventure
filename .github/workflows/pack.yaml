@@ -1,0 +1,24 @@
+name: Pack Adventure Files
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Create tarball of adventure directory
+        run: |
+          tar -czvf adventure.tar.gz adventure
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: adventure-package
+          path: adventure.tar.gz
+          retention-days: 30
+          if-no-files-found: error
