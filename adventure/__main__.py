@@ -37,9 +37,14 @@ async def loop(savefile):
     while not game.is_finished:
         #line = input('> ').lower()
         baudout('> ')
-        while not js.window.input_lines:
-            await asyncio.sleep(0)
-        line = js.window.input_lines.pop(0)
+
+        queue = asyncio.Queue()
+
+        js.window.get_queue = queue.get
+        js.window.put_queue = queue.put
+
+        line = await queue.get()
+
         baudout(line+'\n')
         line = line.lower()
         words = re.findall(r'\w+', line)
