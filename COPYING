@@ -1,0 +1,26 @@
+Copyright (C) 2026 user-name-beta. All rights reserved.
+
+Copyright (C) 2010-2015 Brandon Rhodes. All rights reserved.
+
+Copyright (C) 2018-2026 Pyodide Contributors. All rights reserved.
+
+This repository consists of different parts, each under its own license:
+
+Page content (text, images, and other non-code content) is dedicated to the public domain
+under CC0 1.0. You may copy, modify, and distribute it for any purpose without attribution. See 
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Main JavaScript written by the page author is licensed under the MIT License. See 
+https://opensource.org/licenses/MIT
+
+Dependencies are used under their original licenses and are not covered by the above:
+
+    Pyodide — Mozilla Public License 2.0 (MPL 2.0). See https://www.mozilla.org/MPL/2.0/
+
+    python-adventure — Apache License 2.0. See https://www.apache.org/licenses/LICENSE-2.0
+
+The above licenses can also be found in LICENSES directory.
+
+Each license applies only to its respective part. Where a dependency's own license differs
+from this notice, that dependency's license governs. Everything is provided "as is", without
+warranty of any kind.
