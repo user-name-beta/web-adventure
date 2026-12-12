@@ -74,7 +74,7 @@ const stdinf = () => {
                 if (input_lines.length > 0)
                     resolve(input_lines.shift())
                 else
-                    setTimeout(f, 0);
+                    setTimeout(f, 200);
             } catch (e) {
                 reject(e);
             }
