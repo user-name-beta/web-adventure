@@ -89,12 +89,16 @@ pyodide.setStdout({
 
 window.input_lines = [];
 
-input.addEventListener("keydown", (event) => {
+input.addEventListener("keydown", async (event) => {
     if (event.key === "Enter") {
         event.preventDefault();
         const value = input.value;
         input.value = '';
-        input_lines.push(value);
+        if (typeof put_queue !== 'undefined') {
+            await put_queue(value);
+        } else {
+            input_lines.push(value);
+        }
     }
 });
 
