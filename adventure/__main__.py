@@ -43,6 +43,9 @@ async def loop(savefile):
         js.window.get_queue = queue.get
         js.window.put_queue = queue.put
 
+        while js.window.input_lines:
+            await queue.put(js.window.input_lines.pop(0))
+
         line = await queue.get()
 
         baudout(line+'\n')
