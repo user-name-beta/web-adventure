@@ -8,3 +8,4 @@ build/
 dist/
 *.egg-info
 *.tar.gz
+/.github/copilot-instructions.md
