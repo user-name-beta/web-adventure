@@ -975,7 +975,7 @@
 1003	grate
 1004	cage
 1005	rod
-1006	rod     (must be next object after "real" rod)
+1006	rod	(must be next object after "real" rod)
 1007	steps
 1008	bird
 1009	door
