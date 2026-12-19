@@ -1,0 +1,32 @@
+name: Check Whitespace
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  whitespace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check trailing whitespace
+        run: git diff --check ${{ github.event.pull_request.base.sha || github.event.before }} HEAD
+
+      - name: Check last newlines
+        run: |
+          files=$(git diff --name-only ${{ github.event.pull_request.base.sha || github.event.before }} HEAD)
+          ret=0
+          for file in $files; do
+              if test -s "$file"; then
+                  last_ch="$(tail -c 1 "$file")"
+                  if test "$last_ch" != "$(printf '\n')"; then
+                      echo "File $file does not end with a newline."
+                      ret=1
+                  fi
+              fi
+          done
+          exit $ret
